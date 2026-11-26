@@ -1,0 +1,8 @@
+# Preset for the paper's reproduction table; see docs/results.md.
+base: ../../base.yaml
+description: "Tables 2-3: single-call Direct baseline (qwen32b), ambrosia"
+data: {name: ambrosia, split: test, subset: ambig, split_ids: splits/ambrosia_test.txt}
+sql: {model: {name: Qwen/Qwen2.5-Coder-32B-Instruct, base_url: "http://localhost:8002/v1"}}
+sql_variants: 5
+run: {concurrency: 8}
+sql_rules: {requested_columns_only: true, single_row_extrema: false}

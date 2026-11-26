@@ -1,0 +1,9 @@
+include README.md README_zh.md LICENSE CITATION.cff Makefile
+recursive-include configs *.yaml *.md
+recursive-include docs *.md *.png
+recursive-include example *.md *.yaml *.json *.sql *.sqlite
+recursive-include scripts *.py
+recursive-include splits *.txt
+recursive-include tests *.py
+include data/README.md
+global-exclude __pycache__ *.py[cod] .DS_Store *.local.yaml

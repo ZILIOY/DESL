@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "DESL: Divergent Expansion and Schema Linking for Ambiguity-Aware Text-to-SQL Generation"
+message: "If you use this code, please cite the paper."
+type: software
+license: MIT
+repository-code: "https://github.com/ZILIOY/DESL"
+abstract: >-
+  Reference implementation of DESL, a tuning-free neuro-symbolic framework that resolves
+  ambiguity in Text-to-SQL by expanding semantic associations (DSE), grounding them in the
+  database schema (NSSL), enumerating interpretations, and generating SQL candidates.
+keywords:
+  - text-to-sql
+  - ambiguity
+  - neuro-symbolic
+  - schema linking
+  - large language models
+authors:
+  - name: "The DESL authors"
+preferred-citation:
+  type: article
+  title: "DESL: Divergent Expansion and Schema Linking for Ambiguity-Aware Text-to-SQL Generation"
+  journal: "Web Intelligence"
+  publisher:
+    name: "SAGE Publications"
+  doi: "10.1177/24056456261514066"

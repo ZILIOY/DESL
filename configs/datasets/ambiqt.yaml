@@ -1,0 +1,1 @@
+data: {name: ambiqt, split: test, subset: all, root: data, split_ids: splits/ambiqt_test.txt}

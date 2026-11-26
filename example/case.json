@@ -1,0 +1,10 @@
+{
+  "db_file": "example.sqlite",
+  "question": "Which workshops has each member attended?",
+  "question_type": "ambig",
+  "ambig_type": "Scope",
+  "gold_queries": [
+    "SELECT m.name, w.title FROM attendance AS a JOIN members AS m ON a.member_id = m.id JOIN workshops AS w ON a.workshop_id = w.id;",
+    "SELECT w.title FROM workshops AS w JOIN attendance AS a ON a.workshop_id = w.id GROUP BY w.id HAVING COUNT(DISTINCT a.member_id) = (SELECT COUNT(*) FROM members);"
+  ]
+}

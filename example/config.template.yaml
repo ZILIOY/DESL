@@ -1,0 +1,34 @@
+# Copy to config.local.yaml beside this file. Endpoint names must match the served IDs.
+# The paper's main experiment allocates Llama to DSE/interpretation and Qwen to NSSL/SQL.
+# These endpoint settings are for a single example, not a benchmark reproduction preset.
+base: ../configs/base.yaml
+description: SQLite example with model endpoints
+run: {resume: false, concurrency: 1}
+sql_variants: 3
+
+dse:
+  model:
+    provider: openai
+    base_url: http://localhost:8000/v1
+    name: meta-llama/Meta-Llama-3.1-8B-Instruct
+    api_key: null  # Hosted endpoint example: env:DSE_API_KEY
+nssl:
+  prompt: plain  # Standard system/user roles for your own endpoint.
+  model:
+    provider: openai
+    base_url: http://localhost:8002/v1
+    name: Qwen/Qwen2.5-Coder-32B-Instruct
+    api_key: null  # Hosted endpoint example: env:NSSL_API_KEY
+interp:
+  model:
+    provider: openai
+    base_url: http://localhost:8000/v1
+    name: meta-llama/Meta-Llama-3.1-8B-Instruct
+    api_key: null  # Hosted endpoint example: env:INTERP_API_KEY
+sql:
+  model:
+    provider: openai
+    base_url: http://localhost:8002/v1
+    name: Qwen/Qwen2.5-Coder-32B-Instruct
+    api_key: null  # Hosted endpoint example: env:SQL_API_KEY
+sql_rules: {requested_columns_only: true, single_row_extrema: false}

@@ -1,0 +1,12 @@
+# Table 1, row 1: Llama-3.1-8B for text-centric modules + Qwen2.5-Coder-7B for code-centric.
+# Prompt-era definition for this row: 5 base rules (no extrema rule), 1:3 candidates,
+# temperatures 0.1 / 0.0 / 0.2 / 0.1 as documented in the paper.
+dse:
+  model: {name: meta-llama/Meta-Llama-3.1-8B-Instruct, base_url: "http://localhost:8000/v1"}
+interp:
+  model: {name: meta-llama/Meta-Llama-3.1-8B-Instruct, base_url: "http://localhost:8000/v1"}
+nssl:
+  model: {name: Qwen/Qwen2.5-Coder-7B-Instruct, base_url: "http://localhost:8001/v1"}
+sql:
+  model: {name: Qwen/Qwen2.5-Coder-7B-Instruct, base_url: "http://localhost:8001/v1"}
+sql_variants: 3

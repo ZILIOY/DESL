@@ -1,0 +1,30 @@
+# --- local data & results ---
+/data/*
+!/data/README.md
+/artifacts/
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+
+# --- local overrides and secrets ---
+/configs/**/*.local.yaml
+/example/*.local.yaml
+!/example/example.sqlite
+api_keys/
+*.key
+.env
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# --- editors / os ---
+.DS_Store
+.idea/
+.vscode/

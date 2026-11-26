@@ -1,0 +1,3 @@
+# Official Ambrosia release split: test = 3,819 rows (1,149 ambiguous + 2,670 non-ambiguous).
+# `split_ids` pins those exact rows; drop it only if you deliberately re-split.
+data: {name: ambrosia, split: test, subset: ambig, root: data, split_ids: splits/ambrosia_test.txt}

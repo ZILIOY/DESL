@@ -1,0 +1,83 @@
+# DESL base configuration -- every key the loader accepts.
+# Task configs inherit this file (see configs/paper/**) and override only what matters.
+
+data:
+  name: ambrosia          # ambrosia | ambiqt
+  split: test
+  subset: ambig           # ambig | nonambig | all
+  root: data              # directory holding ambrosia/ and AmbiQT/
+  limit: null
+  sample_method: sequential   # sequential | random
+  split_ids: null             # e.g. splits/ambrosia_test.txt pins the published rows
+
+dse:
+  model:
+    name: meta-llama/Meta-Llama-3.1-8B-Instruct
+    base_url: http://localhost:8000/v1
+    provider: openai
+    api_key: null
+    temperature: 0.1
+    max_new_tokens: 1024
+
+nssl:
+  prompt: chatml          # paper message format; plain uses separate system/user roles
+  model:
+    name: Qwen/Qwen2.5-Coder-7B-Instruct
+    base_url: http://localhost:8001/v1
+    provider: openai
+    api_key: null
+    temperature: 0.0
+    max_new_tokens: 2048
+
+interp:
+  model:
+    name: meta-llama/Meta-Llama-3.1-8B-Instruct
+    base_url: http://localhost:8000/v1
+    provider: openai
+    api_key: null
+    temperature: 0.2
+    max_new_tokens: 1024
+
+sql:
+  model:
+    name: Qwen/Qwen2.5-Coder-7B-Instruct
+    base_url: http://localhost:8001/v1
+    provider: openai
+    api_key: null
+    temperature: 0.1
+    max_new_tokens: 1024
+
+run:
+  out_dir: artifacts
+  run_id: null
+  seed: 42
+  concurrency: 8
+  max_seq_length: 8192
+  max_retry: 1
+  resume: true
+
+sql_rules:
+  requested_columns_only: true   # return only the columns the interpretation asks for
+  single_row_extrema: false      # extrema questions -> ORDER BY ... LIMIT 1
+
+thresholds:
+  table: 85
+  column: 80
+  value: 85
+
+nssl_parts:
+  neural: true
+  symbolic: true
+  content_hints: true
+  validation: true
+  divergent_terms: true
+  fk_expansion: false      # optional enrichments, off in the paper's configuration
+  graph_enrichment: false
+  max_symbolic_terms_per_entity: 5
+  max_value_hints: 15
+
+retrieval: null            # set to {index_dir, top_k, max_chars, cache_file} for Table 11
+
+max_interpretations: 3
+sql_variants: 3
+description: ""

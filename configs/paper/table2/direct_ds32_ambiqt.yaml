@@ -1,0 +1,8 @@
+# Preset for the paper's reproduction table; see docs/results.md.
+base: ../../base.yaml
+description: "Tables 2-3: single-call Direct baseline (ds32), ambiqt"
+data: {name: ambiqt, split: test, subset: all, split_ids: splits/ambiqt_test.txt}
+sql: {model: {name: deepseek-v3.2, base_url: "https://api.deepseek.com/v1", provider: deepseek, api_key: "env:DEEPSEEK_API_KEY"}}
+sql_variants: 5
+run: {concurrency: 8}
+sql_rules: {requested_columns_only: true, single_row_extrema: true}

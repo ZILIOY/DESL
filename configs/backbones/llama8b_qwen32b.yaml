@@ -1,0 +1,10 @@
+# Table 1, row 2: same text backbones, 32B AWQ code backbone for linking and translation.
+dse:
+  model: {name: meta-llama/Meta-Llama-3.1-8B-Instruct, base_url: "http://localhost:8000/v1"}
+interp:
+  model: {name: meta-llama/Meta-Llama-3.1-8B-Instruct, base_url: "http://localhost:8000/v1"}
+nssl:
+  model: {name: Qwen/Qwen2.5-Coder-32B-Instruct, base_url: "http://localhost:8002/v1"}
+sql:
+  model: {name: Qwen/Qwen2.5-Coder-32B-Instruct, base_url: "http://localhost:8002/v1"}
+sql_variants: 3

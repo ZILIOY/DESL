@@ -1,0 +1,34 @@
+# Deterministic replies for this single example; no model service is contacted.
+base: ../configs/base.yaml
+description: Offline SQLite example
+run: {resume: false, concurrency: 1}
+max_interpretations: 2
+sql_variants: 1
+
+dse:
+  model:
+    provider: dummy
+    name: example-dse
+    responses:
+      - '[{"entity":"workshops","divergent_entities":["sessions"]},{"entity":"member","divergent_entities":["participant"]},{"entity":"attended","divergent_entities":["attendance"]}]'
+nssl:
+  prompt: plain
+  model:
+    provider: dummy
+    name: example-nssl
+    responses:
+      - '[{"source_entity":"workshops","table":"workshops","column":"title","value":null,"confidence":1.0},{"source_entity":"member","table":"members","column":"name","value":null,"confidence":1.0},{"source_entity":"attended","table":"attendance","column":"member_id","value":null,"confidence":1.0},{"source_entity":"attended","table":"attendance","column":"workshop_id","value":null,"confidence":1.0}]'
+interp:
+  model:
+    provider: dummy
+    name: example-interp
+    responses:
+      - '{"interpretations":[{"interpretation":"List each member and the workshops that member attended.","note":"Per member"},{"interpretation":"Find the workshops attended by all members.","note":"Shared by all"}]}'
+sql:
+  model:
+    provider: dummy
+    name: example-sql
+    responses:
+      - '[{"sql":"SELECT m.name, w.title FROM attendance AS a JOIN members AS m ON a.member_id = m.id JOIN workshops AS w ON a.workshop_id = w.id;","reason":"Pair every attendee with each attended workshop."}]'
+      - '[{"sql":"SELECT w.title FROM workshops AS w JOIN attendance AS a ON a.workshop_id = w.id GROUP BY w.id HAVING COUNT(DISTINCT a.member_id) = (SELECT COUNT(*) FROM members);","reason":"Require that every member attended the workshop."}]'
+sql_rules: {requested_columns_only: true, single_row_extrema: false}

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desl"
+version = "1.0.0"
+description = "DESL: Divergent Expansion and Schema Linking for ambiguity-aware Text-to-SQL"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "The DESL authors" }]
+keywords = ["text-to-sql", "ambiguity", "neuro-symbolic", "schema-linking", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Database",
+]
+dependencies = [
+    "openai>=1.40",
+    "rapidfuzz>=3.6",
+    "networkx>=3.2",
+    "json-repair>=0.25",
+    "PyYAML>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.urls]
+Paper = "https://doi.org/10.1177/24056456261514066"
+Repository = "https://github.com/ZILIOY/DESL"
+Issues = "https://github.com/ZILIOY/DESL/issues"
+
+[project.optional-dependencies]
+benchmark = ["datasets>=2.19", "pandas>=2.2"]
+wandb = ["wandb>=0.16"]
+retrieval = ["beautifulsoup4>=4.12"]   # only needed to build the documentation index
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+desl = "desl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["desl*"]
+
+[tool.setuptools.package-data]
+"desl.prompts" = ["_checksums.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

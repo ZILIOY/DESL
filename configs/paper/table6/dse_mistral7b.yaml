@@ -1,0 +1,10 @@
+# Preset for the paper's reproduction table; see docs/results.md.
+base: ../../base.yaml
+description: "Table 6: DSE backbone mistral7b with every other stage fixed at 8B+7B"
+data: {name: ambrosia, split: test, subset: ambig, split_ids: splits/ambrosia_test.txt}
+dse:    {model: {name: mistralai/Mistral-7B-Instruct-v0.3, base_url: "http://localhost:8003/v1"}}
+interp: {model: {name: meta-llama/Meta-Llama-3.1-8B-Instruct, base_url: "http://localhost:8000/v1"}}
+nssl:   {model: {name: Qwen/Qwen2.5-Coder-7B-Instruct, base_url: "http://localhost:8001/v1"}}
+sql:    {model: {name: Qwen/Qwen2.5-Coder-7B-Instruct, base_url: "http://localhost:8001/v1"}}
+run: {concurrency: 8}
+sql_rules: {requested_columns_only: true, single_row_extrema: false}

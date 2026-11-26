@@ -1,0 +1,20 @@
+# Endpoint configuration example, not a paper-result preset.
+# Model names must match the aliases served by your local endpoints.
+base: ../base.yaml
+description: Local endpoint configuration example
+
+data:
+  root: data
+  name: ambrosia
+  split: test
+  subset: ambig
+
+dse:
+  model: {provider: openai, base_url: 'http://localhost:8000/v1', name: desl-llama8b}
+nssl:
+  model: {provider: openai, base_url: 'http://localhost:8001/v1', name: desl-qwen7b}
+interp:
+  model: {provider: openai, base_url: 'http://localhost:8000/v1', name: desl-llama8b}
+sql:
+  model: {provider: openai, base_url: 'http://localhost:8001/v1', name: desl-qwen7b}
+sql_rules: {requested_columns_only: true, single_row_extrema: false}

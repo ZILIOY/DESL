@@ -1,0 +1,11 @@
+# Table 1, row 4: one shared DeepSeek-V3.2 endpoint for all four stages.
+dse:
+  model: {name: deepseek-v3.2, base_url: "https://api.deepseek.com/v1", provider: deepseek, api_key: "env:DEEPSEEK_API_KEY"}
+nssl:
+  model: {name: deepseek-v3.2, base_url: "https://api.deepseek.com/v1", provider: deepseek, api_key: "env:DEEPSEEK_API_KEY"}
+interp:
+  model: {name: deepseek-v3.2, base_url: "https://api.deepseek.com/v1", provider: deepseek, api_key: "env:DEEPSEEK_API_KEY"}
+sql:
+  model: {name: deepseek-v3.2, base_url: "https://api.deepseek.com/v1", provider: deepseek, api_key: "env:DEEPSEEK_API_KEY"}
+sql_variants: 3
+run: {concurrency: 16}

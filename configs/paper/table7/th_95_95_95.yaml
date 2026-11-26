@@ -1,0 +1,7 @@
+# Preset for the paper's reproduction table; see docs/results.md.
+base: ../../base.yaml
+description: "Table 7: joint threshold vector 95/95/95, Ambrosia ambig"
+data: {name: ambrosia, split: test, subset: ambig, split_ids: splits/ambrosia_test.txt}
+thresholds: {table: 95, column: 95, value: 95}
+run: {concurrency: 8}
+sql_rules: {requested_columns_only: true, single_row_extrema: false}

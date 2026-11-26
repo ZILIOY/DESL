@@ -1,0 +1,12 @@
+# Offline smoke test: no GPU, no network. Every stage uses the scripted stub backend,
+# so this exercises data loading, prompt assembly, storage, resume and evaluation only.
+base: ../base.yaml
+description: "offline smoke test (dummy backend, 3 questions)"
+data: {name: ambrosia, split: test, subset: ambig, limit: 3, split_ids: splits/ambrosia_test.txt}
+dse:    {model: {name: dummy-dse, provider: dummy}}
+nssl:   {prompt: plain, model: {name: dummy-nssl, provider: dummy}}
+interp: {model: {name: dummy-interp, provider: dummy}}
+sql:    {model: {name: dummy-sql, provider: dummy}}
+run: {out_dir: artifacts, run_id: smoke, concurrency: 1, resume: false}
+sql_variants: 2
+max_interpretations: 2

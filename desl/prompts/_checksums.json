@@ -1,0 +1,17 @@
+{
+  "generate_interp.py::user_message_nlg_stage": "381510417b4262df",
+  "generate_links.py::PROMPT_SCHEMA_LINKING_V2": "bb891f86ee950137",
+  "generate_sql.py::USER_PROMPT_TEMPLATE": "fc9e1744b1207303",
+  "generate_sql.py::_SYSTEM_PROMPT_TEMPLATE": "4faef251de20ee44",
+  "generate_sql.py::_get_extra_rules::ambiqt": "f46988444ebc9056",
+  "generate_sql.py::_get_extra_rules::default": "e3b0c44298fc1c14",
+  "prompts.py::end_to_end_ambiqt": "6cfc4b5dde49c961",
+  "prompts.py::end_to_end_ambrosia": "ebcfb3337bd7c7c8",
+  "prompts.py::system_prompt_entity_extraction": "8cdf2d79287d0df0",
+  "prompts.py::system_prompt_sql_stage": "7a1374dbd2d6986a",
+  "prompts.py::user_message_entity_extraction": "f8199caff6b45b97",
+  "prompts.py::user_message_interpr_ambig": "feddac9e5585e2f4",
+  "prompts.py::user_message_nlg_stage": "5becfc10a69ef111",
+  "prompts.py::user_message_sql": "a60df9355b25041c",
+  "prompts.py::user_message_sql_stage": "6320e8fba2ee45a0"
+}
