@@ -1,6 +1,6 @@
 # DESL: Ambiguity-Aware Text-to-SQL
 
-**English** · [简体中文](README_zh.md) · [Paper](https://doi.org/10.1177/24056456261514066)
+[Paper](https://doi.org/10.1177/24056456261514066)
 
 DESL generates a **set of candidate SQL queries** for questions that admit more than one interpretation. It expands the question’s semantics, grounds the resulting associations in database tables, columns, and values, and translates each interpretation into SQL without fine-tuning the language models.
 

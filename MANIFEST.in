@@ -1,4 +1,4 @@
-include README.md README_zh.md LICENSE CITATION.cff Makefile
+include README.md LICENSE CITATION.cff Makefile
 recursive-include configs *.yaml *.md
 recursive-include docs *.md *.png
 recursive-include example *.md *.yaml *.json *.sql *.sqlite
