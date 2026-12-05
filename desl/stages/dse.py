@@ -23,6 +23,13 @@ def build_process(config, client: LLMClient):
     stage = config.dse
 
     def process(record: Dict[str, Any]) -> Dict[str, Any]:
+        if config.ablation.dse_mode != "expanded":
+            from .ablation import lexical_entities
+
+            db_dump = dump_for_dse(record)
+            entities = lexical_entities(record["question"]) if config.ablation.dse_mode == "lexical" else []
+            return make_record(record, db_dump=db_dump, entities=entities, num_entities=len(entities),
+                               links=[], num_links=0, raw_prediction="")
         db_dump = dump_for_dse(record)
         messages = prompts.dse_messages(db_dump, record["question"])
         result = client.chat(

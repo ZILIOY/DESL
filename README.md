@@ -31,6 +31,10 @@ The [SQLite example](example/README.md) runs all four stages and prints SQL for 
 
 To use your own models, copy the [endpoint template](example/config.template.yaml) to `example/config.local.yaml` and set the model and endpoint for each stage. See [Configuration](docs/configuration.md) for what the settings control, and [Model Setup](docs/models.md) for local vLLM and hosted API settings.
 
+## Component Ablations
+
+The repository includes runnable presets for the component ablations in Table 5. See [Table 5(a) and (b)](configs/paper/table5a/), [Table 5(c)](configs/paper/table5c/), and [Ablation details](docs/ablations.md) for the implemented inputs and prompt settings.
+
 ## Datasets and Evaluation
 
 The repository includes benchmark adapters and a separate evaluator. `run` generates predictions from benchmark inputs; `eval` compares the execution results of predicted and reference SQL queries. This allows equivalent SQL with different syntax to receive credit. **One Found** means the candidates recover at least one reference result; **All Found** means they recover every reference result.
@@ -46,6 +50,26 @@ The repository includes benchmark adapters and a separate evaluator. `run` gener
 | [`desl/prompts/`](desl/prompts/) and [`desl/llm/`](desl/llm/) | Prompt assembly and model clients |
 | [`desl/data/`](desl/data/) and [`desl/eval/`](desl/eval/) | Benchmark adapters and execution-based evaluation |
 | [`configs/`](configs/) and [`tests/`](tests/) | Experiment settings and code tests |
+
+## Component Ablations
+
+Table 5 recipes follow the same YAML configuration and CLI as the main runs:
+
+- [Table 5(a)](configs/paper/table5a/): full DESL, module removal, neural/symbolic
+  linking, divergent terms, content hints and schema validation.
+- Table 5(b): Scope, Attachment and Vague summaries from the corresponding
+  Ambrosia component runs.
+- [Table 5(c)](configs/paper/table5c/): the three AmbiQT component configurations.
+
+```bash
+desl show --config configs/paper/table5a/no_dse.yaml
+desl run --config configs/paper/table5a/no_dse.yaml --run-id no-dse-ambrosia
+desl eval --predictions artifacts/no-dse-ambrosia/sql.json --dataset ambrosia --schema --ambig-only
+```
+
+Configure endpoints for active modules and use a separate run ID for each
+experiment. Disabled modules adapt their inputs without calling a model. See
+[Component ablations](docs/ablations.md) for the input and prompt definitions.
 
 ## Citation
 

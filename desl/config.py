@@ -195,6 +195,15 @@ class RunSpec:
 
 
 @dataclass
+class AblationSpec:
+    """Module inputs and downstream prompt selection for component experiments."""
+
+    dse_mode: str = "expanded"
+    nssl_enabled: bool = True
+    prompt_profile: str = "grounded"
+
+
+@dataclass
 class PipelineConfig:
     """Complete description of one experiment row."""
 
@@ -206,6 +215,7 @@ class PipelineConfig:
     run: RunSpec = field(default_factory=RunSpec)
     thresholds: ThresholdSpec = field(default_factory=ThresholdSpec)
     nssl_parts: NsslSpec = field(default_factory=NsslSpec)
+    ablation: AblationSpec = field(default_factory=AblationSpec)
     sql_rules: SqlRules = field(default_factory=SqlRules)
     retrieval: Optional[RetrievalSpec] = None
     max_interpretations: int = 3
@@ -274,6 +284,10 @@ def _nested_dataclass(hint: Any):
     """Resolve a dataclass, including an optional dataclass annotation."""
     if isinstance(hint, type) and hasattr(hint, "__dataclass_fields__"):
         return hint
+    for candidate in (AblationSpec, ModelSpec, ThresholdSpec, NsslSpec, SqlRules, RetrievalSpec,
+                      StageSpec, DataSpec, RunSpec):
+        if hint is candidate:
+            return candidate
     for argument in get_args(hint):
         nested = _nested_dataclass(argument)
         if nested is not None:
@@ -302,7 +316,7 @@ def _apply_override(payload: Dict[str, Any], dotted: str, raw_value: str) -> Non
     leaf = parts[-1]
     if leaf not in cursor:
         raise KeyError(f"override path {dotted!r}: unknown leaf {leaf!r}")
-    cursor[leaf] = _coerce(raw_value)
+    cursor[leaf] = raw_value if dotted == "ablation.dse_mode" else _coerce(raw_value)
 
 
 def _coerce(raw: str) -> Any:
@@ -351,6 +365,16 @@ def load_config(
         _apply_override(merged, dotted, raw)
 
     config = _build(PipelineConfig, merged)
+    if config.ablation.dse_mode not in {"expanded", "lexical", "none"}:
+        raise ValueError("ablation.dse_mode must be expanded, lexical or none")
+    if not isinstance(config.ablation.nssl_enabled, bool):
+        raise TypeError("ablation.nssl_enabled must be a boolean")
+    if config.ablation.prompt_profile not in {"grounded", "schema_only"}:
+        raise ValueError("ablation.prompt_profile must be grounded or schema_only")
+    if config.ablation.dse_mode == "none" and config.ablation.nssl_enabled:
+        raise ValueError("dse_mode=none requires nssl_enabled=false; use lexical for NSSL inputs")
+    if config.ablation.prompt_profile == "schema_only" and config.ablation.nssl_enabled:
+        raise ValueError("schema_only prompts require nssl_enabled=false")
     for name in ("dse", "interp", "sql"):
         if config.stage_spec(name).prompt:
             raise ValueError(f"{name}.prompt is not supported; use sql_rules for SQL constraints")

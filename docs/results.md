@@ -11,7 +11,8 @@ Tables 2 and 3 report the **Llama-3.1-8B + Qwen2.5-Coder-32B** configurations wi
 
 These are values reported in the [paper](https://doi.org/10.1177/24056456261514066). Reproduced results from the repository's code might vary. Baseline rows marked with a dagger in the paper are cited results from prior work.
 
-See the [configuration index](../configs/paper/README.md) for supported experiments. Component-removal experiments are outside the scope of this release.
+See the [configuration index](../configs/paper/README.md) for supported experiments and
+[Component ablations](ablations.md) for Table 5 configurations and evaluation.
 
 ## Two reproduction tasks
 

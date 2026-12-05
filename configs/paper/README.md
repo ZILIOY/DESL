@@ -8,6 +8,8 @@ settings; edit endpoint addresses and provide API keys through environment varia
 | --- | --- |
 | Table 1: backbone allocation | [Llama-8B + Qwen-7B](table1/llama8b_qwen7b_ambrosia.yaml), [Llama-8B + Qwen-32B](table1/llama8b_qwen32b_ambrosia.yaml), [DeepSeek + Qwen-32B](table1/ds32_qwen32b_ambrosia.yaml), [DeepSeek](table1/ds32_only_ambrosia.yaml); each has an `_ambiqt.yaml` counterpart in [table1/](table1/) |
 | Tables 2–3: Direct baselines | [table2/](table2/): one configuration per model and benchmark |
+| Tables 5(a)–5(b): Ambrosia component ablations | [table5a/](table5a/): nine module/component configurations and ambiguity-type summaries |
+| Table 5(c): AmbiQT component configurations | [table5c/](table5c/): full, without DSE, and without DSE/NSSL |
 | Table 6: DSE backbone | [Llama-8B](table6/dse_llama8b.yaml), [Qwen-7B](table6/dse_qwen7b.yaml), [Mistral-7B](table6/dse_mistral7b.yaml) |
 | Table 7: linking thresholds | [table7/](table7/), including the [85/80/85 default](table7/th_85_80_85.yaml) |
 | Table 11: documentation retrieval | [table11/](table11/); prepare a documentation index before running |
@@ -23,7 +25,7 @@ desl baseline --config configs/paper/table2/direct_qwen32b_ambrosia.yaml
 
 For schema coverage, pass `--schema` to `desl eval`. To generate predictions for both
 ambiguous and non-ambiguous Ambrosia questions, set `data.subset=all` before running.
-The component-removal experiments in Table 5 are not included in this release.
+See [Component ablations](../../docs/ablations.md) for module inputs and prompt profiles.
 
 ## SQL rule settings
 

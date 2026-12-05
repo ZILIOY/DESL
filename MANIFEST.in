@@ -1,4 +1,5 @@
 include README.md LICENSE CITATION.cff Makefile
+global-exclude README_zh.md
 recursive-include configs *.yaml *.md
 recursive-include docs *.md *.png
 recursive-include example *.md *.yaml *.json *.sql *.sqlite

@@ -25,7 +25,7 @@ def _json(path: Path, data: object) -> Path:
 
 @pytest.fixture
 def database(tmp_path: Path) -> Path:
-    db = tmp_path / "data #?%.sqlite"
+    db = tmp_path / ("data #%.sqlite" if os.name == "nt" else "data #?%.sqlite")
     with closing(sqlite3.connect(db)) as conn:
         conn.executescript("CREATE TABLE items (id INT, alt INT); INSERT INTO items VALUES (1, 10), (2, 20);")
     return db

@@ -78,6 +78,11 @@ nssl_parts:
 
 retrieval: null            # set to {index_dir, top_k, max_chars, cache_file} for Table 11
 
+ablation:
+  dse_mode: expanded       # expanded | lexical | none
+  nssl_enabled: true
+  prompt_profile: grounded # grounded | schema_only
+
 max_interpretations: 3
 sql_variants: 3
 description: ""

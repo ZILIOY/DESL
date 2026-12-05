@@ -23,12 +23,15 @@ def build_process(config, client: LLMClient):
 
     def process(record: Dict[str, Any]) -> Dict[str, Any]:
         db_dump = dump_for_prompts(record)
-        messages = prompts.interp_messages(
+        message_builder = prompts.interp_messages
+        if config.ablation.prompt_profile == "schema_only":
+            from ..prompts.ablation import interp_messages as message_builder
+        messages = message_builder(
             db_dump,
             record.get("links") or [],
             record["question"],
             num_interpretations=config.max_interpretations,
-            prune=True,
+            prune=config.ablation.nssl_enabled,
         )
         result = client.chat(
             messages,

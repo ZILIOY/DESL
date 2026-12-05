@@ -1,0 +1,8 @@
+base: ../../base.yaml
+
+description: "table5a: Without divergent terms in symbolic matching on ambrosia"
+
+data: {"name": "ambrosia", "split": "test", "subset": "ambig", "split_ids": "splits/ambrosia_test.txt"}
+run: {"out_dir": "artifacts", "run_id": "table5a_no_divergent_ambrosia", "concurrency": 8}
+sql_rules: {"requested_columns_only": true, "single_row_extrema": false}
+nssl_parts: {"divergent_terms": false}

@@ -57,6 +57,8 @@ def build_process(config, client: LLMClient):
     thresholds = config.thresholds
 
     def process(record: Dict[str, Any]) -> Dict[str, Any]:
+        if not config.ablation.nssl_enabled:
+            return make_record(record, links=[], num_links=0, raw_prediction="")
         db_dump = dump_for_prompts(record)
         entities = record.get("entities") or []
         index = get_index(record["db_file"])

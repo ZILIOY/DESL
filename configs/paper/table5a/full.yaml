@@ -1,0 +1,7 @@
+base: ../../base.yaml
+
+description: "table5a: Full DESL on ambrosia"
+
+data: {"name": "ambrosia", "split": "test", "subset": "ambig", "split_ids": "splits/ambrosia_test.txt"}
+run: {"out_dir": "artifacts", "run_id": "table5a_full_ambrosia", "concurrency": 8}
+sql_rules: {"requested_columns_only": true, "single_row_extrema": false}

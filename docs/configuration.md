@@ -33,6 +33,7 @@ Copy the endpoint template to `example/config.local.yaml` and edit that copy. Th
 | `sql_variants` | Number of SQL candidates **requested in one call per interpretation**. It is not a call count or a hard output cap. The shared base requests 3; the offline example requests 1. |
 | `thresholds.table`, `.column`, `.value` | Fuzzy-match cutoffs on a 0–100 scale (defaults: **85 / 80 / 85**). Table and column cutoffs apply to symbolic matching; the value cutoff applies to database-value hints for the neural linker. |
 | `nssl_parts` | Switches for neural and symbolic linking, value hints, validation, and divergent terms. The block also sets the symbolic-term and hint limits. |
+| `ablation` | DSE input mode, NSSL enablement and the grounded/schema-only prompt profile. See [Component ablations](ablations.md). |
 | `nssl.prompt` | How linking instructions are packaged: `plain` sends separate system/user messages; `chatml` embeds role markers inside one user message. This changes the message format, not the linking algorithm. Paper presets inherit `chatml`; the endpoint and offline examples explicitly use `plain`. |
 | `sql_rules` | Controls the optional [SQL prompt rules](#sql-prompt-rules). |
 

@@ -1,0 +1,8 @@
+base: ../../base.yaml
+
+description: "table5c: Without DSE and NSSL on ambiqt"
+
+data: {"name": "ambiqt", "split": "test", "subset": "ambig", "split_ids": "splits/ambiqt_test.txt"}
+run: {"out_dir": "artifacts", "run_id": "table5c_no_dse_nssl_ambiqt", "concurrency": 8}
+sql_rules: {"requested_columns_only": true, "single_row_extrema": true}
+ablation: {"dse_mode": "none", "nssl_enabled": false, "prompt_profile": "schema_only"}

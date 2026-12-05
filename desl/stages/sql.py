@@ -33,7 +33,10 @@ def build_process(config, client: LLMClient, retriever: Optional[Any] = None):
                     question=record["question"],
                     interp_index=index,
                 )
-            messages = prompts.sql_messages(
+            message_builder = prompts.sql_messages
+            if config.ablation.prompt_profile == "schema_only":
+                from ..prompts.ablation import sql_messages as message_builder
+            messages = message_builder(
                 db_dump,
                 links,
                 interpretation["interpretation"],

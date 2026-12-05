@@ -1,0 +1,7 @@
+base: ../../base.yaml
+
+description: "table5c: Full DESL on ambiqt"
+
+data: {"name": "ambiqt", "split": "test", "subset": "ambig", "split_ids": "splits/ambiqt_test.txt"}
+run: {"out_dir": "artifacts", "run_id": "table5c_full_ambiqt", "concurrency": 8}
+sql_rules: {"requested_columns_only": true, "single_row_extrema": true}

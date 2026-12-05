@@ -97,6 +97,10 @@ def _banner(config: PipelineConfig, run_id: str, artefact_dir: Path, case_path: 
     print(f"  prompts : nssl={nssl.prompt or 'plain'} | columns_only={config.sql_rules.requested_columns_only} | extrema={config.sql_rules.single_row_extrema} | variants={config.sql_variants}")
     if not config.nssl_parts.is_default_configuration():
         print(f"  NSSL parts: {config.nssl_parts.ablation_switches()}")
+    if config.ablation.dse_mode != "expanded" or not config.ablation.nssl_enabled:
+        print(f"  components: DSE={config.ablation.dse_mode} | "
+              f"NSSL={'enabled' if config.ablation.nssl_enabled else 'disabled'} | "
+              f"prompts={config.ablation.prompt_profile}")
 
 
 def _cmd_run(args) -> int:
@@ -153,8 +157,20 @@ def _cmd_run(args) -> int:
 
     manifest = RunManifest.create(run_id, artefact_dir, config.to_dict(redact_secrets=True),
                                   notes=f"{config.description} | stages={args.stages}")
-    clients = {name: build_client(config.stage_spec(name).model, max_retries=config.run.max_retry, cache=False)
-               for name in stages}
+    from .llm.dummy import ScriptedClient
+
+    def needs_model(name):
+        if name == "dse":
+            return config.ablation.dse_mode == "expanded"
+        if name == "nssl":
+            return config.ablation.nssl_enabled and config.nssl_parts.neural
+        return True
+
+    clients = {
+        name: (build_client(config.stage_spec(name).model, max_retries=config.run.max_retry, cache=False)
+               if needs_model(name) else ScriptedClient(name=f"{name}-adapter"))
+        for name in stages
+    }
 
     # records accumulate from stage to stage; they start from the data layer
     current = records
